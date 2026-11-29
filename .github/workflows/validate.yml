@@ -1,0 +1,25 @@
+name: Patrimonio 360 CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar JavaScript
+        run: |
+          node --check server.js
+          node --check online.js
+          node --check portfolio.js
+          node --check sw.js
+      - name: Testes de integridade
+        run: npm test
