@@ -1,7 +1,7 @@
-// Patrimônio 360 — PWA service worker v2.3.0. Preserva localStorage e IndexedDB.
+// Patrimônio 360 — PWA service worker v2.4.0. Preserva localStorage e IndexedDB.
 // Política: rede-primeiro para navegação, cache apenas para uso sem conexão.
-const CACHE='p360-static-v2.3.0';
-const CORE=['./','./index.html','./online.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const CACHE='p360-static-v2.4.0';
+const CORE=['./','./index.html','./online.js','./portfolio.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
