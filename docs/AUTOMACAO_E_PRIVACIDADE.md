@@ -1,4 +1,4 @@
-# Patrimônio 360 — regras de automação e privacidade (v2.4.1)
+# Patrimônio 360 — regras de automação e privacidade (v2.5.0)
 
 ## Fonte das posições
 - Investimentos privados não são publicados no repositório público.
@@ -8,6 +8,8 @@
 - O WebApp não faz operações na corretora.
 
 ## Google Sheets
+- O titular pode vincular o ID de sua planilha privada no navegador por um link com fragmento `#p360-sheet=<id>`. Esse fragmento não é enviado ao servidor HTTP e é removido do histórico após ser salvo no dispositivo.
+- Depois de autorizar o Google OAuth, a primeira leitura de P360_Sync recupera a carteira automaticamente apenas quando o armazenamento local está vazio; dados locais existentes nunca são substituídos silenciosamente.
 - A importação direta lê seis abas da planilha fornecida pelo usuário: Meus Investimentos, Operações, Carteira, Universo 30 Ações, Dividendos e Premissas.
 - A sincronização do estado do aplicativo usa **outra aba**, P360_Sync, no arquivo escolhido pelo titular.
 - A sincronização automática permanece **desligada** até o usuário autorizar Google e ativar expressamente a opção.
@@ -23,7 +25,8 @@
 - Dados locais podem ser perdidos se o usuário limpar dados do navegador ou trocar aparelho; manter backup privado.
 
 ## Render
-- O serviço está configurado com autoDeploy=yes na branch main.
+- O serviço está configurado com autoDeploy=yes na branch main e foi observado acionando `new_commit` diretamente após novos commits.
+- O `postinstall` executa `npm test` no build do Render. Alterações que reprovarem os testes bloqueiam a construção da versão antes de entrar em produção.
 - Se novos commits não resultarem em publicação, é necessário verificar a integração do Git com Render e validar o commit implantado antes de anunciar uma versão.
 - A verificação objetiva inclui GET /api/version e GET /api/health.
 
