@@ -13,7 +13,7 @@ async function quotes(symbols){return memo('quotes:'+symbols.join(','),10*60*100
 async function cvm(){return memo('cvm',60*60*1000,async()=>{const data=await fetchJSON('https://dados.cvm.gov.br/api/3/action/package_show?id=fi-doc-inf_diario');if(!data.success||!data.result)throw Error('O portal não retornou metadados do conjunto');const r=data.result;return {title:r.title||r.name,metadataModified:r.metadata_modified||null,source:'CVM - Dados Abertos',url:'https://dados.cvm.gov.br/dataset/fi-doc-inf_diario',checkedAt:new Date().toISOString()}})}
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(req.method!=='GET'){send(res,405,{error:'Método não permitido'});return}
 const ip=req.socket.remoteAddress||'unknown',h=hits.get(ip)||{start:NOW(),count:0};if(NOW()-h.start>60000){h.start=NOW();h.count=0}h.count++;hits.set(ip,h);if(h.count>180){send(res,429,{error:'Limite de consultas por minuto atingido'});return}
-if(url.pathname==='/api/version'){send(res,200,{version:'2.4.1',updated:'2026-11-29',app:'Patrimonio360'});return}
+if(url.pathname==='/api/version'){send(res,200,{version:'2.5.0',updated:'2026-11-29',app:'Patrimonio360'});return}
 if(url.pathname==='/api/health'){send(res,200,{status:'ok',service:'Patrimonio360',time:new Date().toISOString()});return}
 if(url.pathname==='/api/macro'){try{send(res,200,await macro())}catch(e){send(res,502,{error:e.message})}return}
 if(url.pathname==='/api/cvm'){try{send(res,200,await cvm())}catch(e){send(res,502,{error:e.message})}return}
