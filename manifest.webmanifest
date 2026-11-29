@@ -1,0 +1,24 @@
+{
+  "name": "Patrimônio 360 — Inteligência Financeira",
+  "short_name": "Patrimônio 360",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "description": "WebApp financeiro pessoal, com indicadores públicos, carteira local e instalação Android/iPhone sem login.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

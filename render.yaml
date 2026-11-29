@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: patrimonio360-webapp
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
