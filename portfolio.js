@@ -115,7 +115,7 @@
    'Renda fixa':'rendaFixa','Brasil dividendos':'brasilDividendos',
    'ETF internacional':'etfInternacional','Brasil crescimento':'brasilCrescimento',
    'Tecnologia internacional':'tecnologiaInternacional'};
-  for(const r of inputs){const name=str(r[0]),key=premiseMap[name];if(key)k[key]=val(r[1])}
+  for(const r of inputs){const name=str(r[0]),key=premiseMap[name];if(key){const raw=str(r[1]),value=val(r[1]);k[key]=raw.includes('%')?value/100:value}}
   if(!assets.length||!tx.length)throw Error('Não foram encontradas posições e compras na planilha');
   return validate({app:'Patrimonio360',origin:'Carteira de investimentos (Google Drive autorizado)',
    referencePricesNotLive:true,data:{assets,tx,incomes,goals:[],watchlist,premissas:k}});
