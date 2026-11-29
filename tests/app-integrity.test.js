@@ -4,7 +4,7 @@ const read=x=>fs.readFileSync(require('node:path').join(__dirname,'..',x),'utf8'
 test('versões PWA, servidor e pacote estão alinhadas',()=>{
  const html=read('index.html'),sw=read('sw.js'),server=read('server.js'),pkg=JSON.parse(read('package.json'));
  assert.equal(pkg.version,'2.5.0');
- for(const x of [html,sw,server])assert.match(x,/2\.4\.1/);
+ for(const x of [html,sw,server])assert.match(x,/2\.5\.0/);
  assert.match(sw,/'\.\/portfolio\.js'/);
  assert.match(html,/src="portfolio\.js"/);
 });
