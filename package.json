@@ -1,7 +1,7 @@
 {
   "name": "patrimonio360-webapp",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "WebApp PWA financeiro pessoal com dados públicos e armazenamento local",
   "engines": {
     "node": ">=20"
